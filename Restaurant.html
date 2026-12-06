@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Restaurant</title>
+<style>
+body{font-family:Arial;margin:0;background:#fff7ed}
+nav{background:white;padding:15px 20px;display:flex;justify-content:space-between;box-shadow:0 2px 10px #ddd;position:sticky;top:0}
+.logo{font-size:22px;font-weight:bold}
+.logo span{color:#ea580c}
+nav a{margin-left:15px;text-decoration:none;color:#444}
+.btn{background:#ea580c;color:white !important;padding:8px 18px;border-radius:20px}
+
+.hero{text-align:center;padding:40px 20px;background:#ffedd5}
+.hero h1{font-size:38px;margin:10px 0}
+.hero h1 span{color:#ea580c}
+.hero p{color:#666}
+.hero button{background:#ea580c;color:white;border:none;padding:12px 25px;border-radius:20px;font-size:15px;cursor:pointer}
+
+h2{text-align:center;margin-top:30px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
+.card{background:white;width:240px;border-radius:15px;overflow:hidden;box-shadow:0 5px 15px #ddd}
+.card img{width:100%;height:150px;object-fit:cover}
+.card div{padding:15px}
+.card p{color:#888;font-size:13px}
+.price{color:#ea580c;font-weight:bold;font-size:18px}
+.card button{background:#ea580c;color:white;border:none;padding:8px 15px;border-radius:20px;cursor:pointer;float:right}
+
+.cart{background:#1c1917;color:white;text-align:center;padding:25px;margin:20px;border-radius:15px}
+.cart button{background:#ea580c;color:white;border:none;padding:10px 25px;border-radius:20px;cursor:pointer}
+footer{text-align:center;padding:15px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">🍽️ Spice <span>House</span></div>
+  <div><a href="#">Menu</a><a href="#">About</a><a href="#" class="btn">Cart (<span id="count">0</span>)</a></div>
+</nav>
+
+<div class="hero">
+  <h1>Delicious Food, <span>Fresh & Tasty</span></h1>
+  <p>Best Biryani, Starters & Desserts in Town</p><br>
+  <button onclick="alert('Order Now! Scroll Down 👇')">Order Now →</button>
+</div>
+
+<h2>🍔 Our Menu</h2>
+
+<div class="menu" id="menu"></div>
+
+<div class="cart">
+  <h3>🛒 Your Cart</h3>
+  <p id="cartText">Cart is empty</p>
+  <h3 id="total"></h3>
+  <button onclick="order()">Place Order</button>
+</div>
+
+<footer>Spice House • Made with ❤️ • © 2026</footer>
+
+<script>
+let foods = [
+  {name:"Chicken Biryani", price:220, img:"https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80", desc:"Spicy dum biryani"},
+  {name:"Chicken 65", price:180, img:"https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=600&q=80", desc:"Crispy spicy starter"},
+  {name:"Pizza", price:299, img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80", desc:"Cheesy chicken pizza"},
+  {name:"Gulab Jamun", price:80, img:"https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?auto=format&fit=crop&w=600&q=80", desc:"Hot with ice cream"},
+];
+
+let cart = [];
+
+function show(){
+  let box = document.getElementById('menu');
+  box.innerHTML = "";
+  foods.forEach(f=>{
+    box.innerHTML += `
+    <div class="card">
+      <img src="${f.img}">
+      <div>
+        <b>${f.name}</b>
+        <p>${f.desc}</p>
+        <span class="price">₹${f.price}</span>
+        <button onclick="add('${f.name}',${f.price})">Add +</button>
+      </div>
+    </div>`;
+  });
+}
+
+function add(name, price){
+  cart.push({name:name, price:price});
+  document.getElementById('count').innerText = cart.length;
+  let total = 0;
+  let names = "";
+  cart.forEach(c=>{ total += c.price; names += c.name + " • "; });
+  document.getElementById('cartText').innerText = names;
+  document.getElementById('total').innerText = "Total: ₹" + total;
+  alert(name + " added!");
+}
+
+function order(){
+  if(cart.length==0){ alert("Cart is empty!"); return; }
+  alert("Order Placed! 🎉 Delivery in 30 mins");
+  cart = [];
+  document.getElementById('count').innerText = 0;
+  document.getElementById('cartText').innerText = "Cart is empty";
+  document.getElementById('total').innerText = "";
+}
+
+show();
+</script>
+</body>
+</html>
